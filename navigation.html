@@ -1,0 +1,643 @@
+<!-- <!-- 
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+}
+.sidebar {
+  width: 200px;
+  height: 100vh;
+  background: #111827;
+  padding-top: 20px;
+}
+.sidebar a {
+  display: block;
+  color: white;
+  padding: 15px;
+  text-decoration: none;
+}
+.sidebar a:hover {
+  background: #374151;
+}
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <h2 style="color:white;text-align:center">
+    Dashboard
+  </h2>
+  <a href="#">Home</a>
+  <a href="#">Profile</a>
+  <a href="#">Settings</a>
+  <a href="#">Logout</a>
+</div>
+</body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<style>
+body { margin: 0; font-family: Arial; }
+nav {
+  background: #2563eb;
+  display: flex;
+  padding: 15px;
+  gap: 25px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+}
+.dropdown {
+  position: relative;
+}
+.menu {
+  display: none;
+  position: absolute;
+  background: white;
+  min-width: 150px;
+}
+.menu a {
+  display: block;
+  color: black;
+  padding: 12px;
+}
+.dropdown:hover .menu {
+  display: block;
+}
+.menu a:hover {
+  background: #ddd;
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#">Home</a>
+  <div class="dropdown">
+    <a href="#">Products ▼</a>
+    <div class="menu">
+      <a href="#">Laptops</a>
+      <a href="#">Mobiles</a>
+      <a href="#">Accessories</a>
+    </div>
+  </div>
+  <a href="#">Contact</a>
+</nav>
+</body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+}
+nav {
+  background: #7c3aed;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  gap: 30px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+nav a:hover {
+  color: yellow;
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  <a href="#">Portfolio</a>
+  <a href="#">Contact</a>
+</nav>
+</body>
+</html> --> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Navigation Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        /* Navigation */
+        nav {
+            background: #111827;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: #a78bfa;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 150px;
+            top: 100%;
+            left: 0;
+            padding-top: 12px;
+            z-index: 10;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            color: black;
+            padding: 12px;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(
+                135deg, #312e81, #7c3aed
+            );
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: white;
+            color: #6d28d9;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #ddd6fe;
+        }
+
+        /* Services */
+        .services {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        .card h3 {
+            color: #6d28d9;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Responsive */
+        @media(max-width: 700px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">WebDesign.</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#about">About</a></li>
+
+            <li class="dropdown">
+                <a href="#services">Services ▼</a>
+
+                <div class="dropdown-menu">
+                    <a href="#services">Web Design</a>
+                    <a href="#services">Development</a>
+                    <a href="#services">SEO</a>
+                </div>
+            </li>
+
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Build Your Digital Future</h1>
+
+        <p>
+            Welcome to our modern website.
+            Explore our services and discover more.
+        </p>
+
+        <a href="#services" class="btn">
+            Get Started
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section class="services" id="about">
+        <h2>About Us</h2>
+        <p>
+            We create modern and responsive websites
+            using HTML and CSS.
+        </p>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2>Our Services</h2>
+
+        <div class="container">
+
+            <div class="card">
+                <h3>Web Design</h3>
+                <p>Beautiful and attractive website designs.</p>
+            </div>
+
+            <div class="card">
+                <h3>Development</h3>
+                <p>Modern website development solutions.</p>
+            </div>
+
+            <div class="card">
+                <h3>Responsive</h3>
+                <p>Websites that work on all screen sizes.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>Contact: example@email.com</p>
+        <p>© 2026 WebDesign. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nexora Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #0b1120;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #38bdf8;
+}
+
+/* Hero */
+.hero {
+    min-height: 520px;
+    background: linear-gradient(
+        120deg, #111d35, #172554, #0c4a6e
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    max-width: 700px;
+    margin: 20px;
+}
+
+.hero p {
+    color: #cbd5e1;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #0ea5e9;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0284c7;
+    transform: translateY(-4px);
+}
+
+/* Services */
+.services {
+    background: #f8fafc;
+    color: #0f172a;
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 35px 25px;
+    width: 260px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000015;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card h3 {
+    color: #0284c7;
+    margin: 15px 0;
+}
+
+/* About */
+.about {
+    text-align: center;
+    padding: 70px 20px;
+    background: #111d35;
+}
+
+.about h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+/* Contact */
+.contact {
+    background: #0c4a6e;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.contact a {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+/* Footer */
+footer {
+    background: #020617;
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+/* Mobile */
+@media(max-width: 650px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">NEXORA</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Explore</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <h1>Design Your Future With Us</h1>
+
+    <p>
+        We create modern digital experiences
+        for your business.
+    </p>
+
+    <a href="#services" class="btn">
+        Explore More →
+    </a>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+    <h2>What We Do</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Web Design</h3>
+            <p>
+                Create beautiful and modern websites.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>UI Design</h3>
+            <p>
+                Design attractive user interfaces.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Development</h3>
+            <p>
+                Build powerful web applications.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <h2>About Nexora</h2>
+
+    <p>
+        We help businesses grow through
+        creative website design and technology.
+    </p>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <h2>Let's Work Together</h2>
+
+    <p>Have a project? Contact us today!</p>
+
+    <a href="mailto:hello@example.com" class="btn">
+        Contact Us
+    </a>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 NEXORA. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

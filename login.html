@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff3e5">
+  <title>Spicy Adda | Sign In</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="login-screen" aria-labelledby="loginTitle">
+    <form class="login-card" id="loginForm">
+      <div class="brand-mark" aria-hidden="true">❋</div>
+      <p class="eyebrow">A taste of Andhra</p>
+      <h1 id="loginTitle">Spicy Adda</h1>
+      <p class="intro">Enter your mobile number to explore bold Andhra flavours and start your order.</p>
+      <div class="field">
+        <label for="mobileNumber">Mobile number</label>
+        <input id="mobileNumber" name="mobileNumber" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" aria-describedby="mobileHelp" required>
+      </div>
+      <p class="login-note" id="mobileHelp">Demo sign-in only. No SMS verification is performed.</p>
+      <button class="primary-button" type="submit">CONTINUE WITH MOBILE</button>
+      <p class="login-error" id="loginError" role="alert"></p>
+    </form>
+  </section>
+  <script src="session.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

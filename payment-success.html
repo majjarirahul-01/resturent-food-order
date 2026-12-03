@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff3e5">
+  <title>Order confirmed |Spicy Adda</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="wordmark" href="index.html" aria-label="Spicy Adda home">Spicy Adda<span>.</span></a>
+      <div class="nav-right">
+        <span class="welcome" id="welcomeText"></span>
+        <a class="cart-link" href="index.html">Back to menu</a>
+        <button class="signout" id="signOut" type="button">Sign out</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="confirmation-flowers" aria-hidden="true">
+    <span>🌸</span><span>🌼</span><span>🌺</span><span>🌷</span>
+    <span>🌼</span><span>🌸</span><span>🌷</span><span>🌺</span>
+  </div>
+
+  <main class="order-page-main">
+    <section class="cart-panel payment-success-panel" aria-labelledby="paymentResultTitle">
+      <span class="success-mark" aria-hidden="true">✓</span>
+      <p class="eyebrow">Thanks for ordering with us</p>
+      <h1 id="paymentResultTitle">Order confirmed</h1>
+      <p class="payment-result-message" id="paymentResultMessage"></p>
+      <div class="payment-result-details">
+        <p><span>Order number</span><strong id="orderNumber"></strong></p>
+        <p><span>Payment method</span><strong id="paymentMethod"></strong></p>
+        <p><span>Order total</span><strong id="paymentTotal"></strong></p>
+      </div>
+      <a class="success-tracking-link" href="tracking.html">TRACK YOUR ORDER</a>
+    </section>
+  </main>
+
+  <footer>Quality Spice Telugu Kitchen · Bold flavours, happy hearts</footer>
+  <script src="session.js"></script>
+  <script src="payment-success.js"></script>
+</body>
+</html>

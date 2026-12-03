@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff3e5">
+  <title>Spicy Adda | Andhra Kitchen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site" id="site" hidden>
+    <header>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="wordmark" href="#" aria-label="Spicy Adda home">Spicy Adda<span>.</span></a>
+        <label class="menu-search">
+          <span class="visually-hidden">Search the menu</span>
+          <input id="menuSearch" type="search" autocomplete="off" placeholder="Search menu...">
+        </label>
+        <div class="nav-right">
+          <span class="welcome" id="welcomeText">Welcome to Spicy Adda</span>
+          <a class="cart-link" id="cartLink" href="order.html">Your order <span class="cart-count" id="cartCount">0</span></a>
+          <button class="signout" id="signOut" type="button">Sign out</button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">From our kitchen to yours</p>
+        <h2>Big flavour,<br>Andhra style.</h2>
+        <p>Dig into fiery curries, fragrant spices and homestyle Telugu favourites, freshly prepared with the bold flavours Andhra is famous for.</p>
+        <div class="hero-actions">
+          <a class="hero-cta" href="#menuTitle">Explore the menu <span aria-hidden="true">→</span></a>
+          <span class="hero-tag">✦ Freshly made · Full of spice</span>
+        </div>
+      </div>
+      <div class="hero-video-frame" aria-hidden="true">
+        <video class="hero-video" muted loop playsinline preload="metadata" poster="https://images.pexels.com/videos/40342175/amsterdam-indian-cuisine-indian-food-40342175.jpeg?cs=tinysrgb&amp;dpr=1&amp;w=500">
+          <source src="https://videos.pexels.com/video-files/40342175/17234172_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <main>
+      <section class="menu-section" aria-labelledby="menuTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Hot, hearty & homestyle</p>
+            <h2 id="menuTitle">Andhra favourites</h2>
+          </div>
+          <p>Authentic Telugu flavours, made fresh every day.</p>
+        </div>
+        <div class="menu-filters" role="group" aria-label="Filter menu items">
+          <button class="category-button" type="button" data-category="all" aria-pressed="true">All items</button>
+          <button class="category-button" type="button" data-category="veg" aria-pressed="false">Veg</button>
+          <button class="category-button" type="button" data-category="non-veg" aria-pressed="false">Non-Veg</button>
+          <button class="category-button" type="button" data-category="dessert" aria-pressed="false">Desserts</button>
+          <button class="category-button" type="button" data-category="drink" aria-pressed="false">Drinks</button>
+        </div>
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </section>
+
+    </main>
+
+    <dialog class="dish-dialog" id="dishDialog" aria-labelledby="dishDialogTitle">
+      <button class="dish-dialog-close" id="closeDishDialog" type="button" aria-label="Close dish details">&times;</button>
+      <div class="dish-dialog-content">
+        <img class="dish-dialog-image" id="dishDialogImage" alt="">
+        <div class="dish-dialog-info">
+          <p class="eyebrow" id="dishDialogCategory"></p>
+          <h2 id="dishDialogTitle"></h2>
+          <p class="price dish-dialog-price" id="dishDialogPrice"></p>
+          <p class="dish-dialog-description" id="dishDialogDescription"></p>
+          <h3>How it's prepared</h3>
+          <p class="dish-dialog-preparation" id="dishDialogPreparation"></p>
+          <p class="dish-dialog-note">Preparation is a general guide; the exact recipe may vary.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <footer>Quality Spice Telugu Kitchen · Bold flavours, happy hearts</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="session.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff3e5">
+  <title>Your Order | Spicy Adda</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="wordmark" href="index.html" aria-label="Quality Spice home">Spicy Adda<span>.</span></a>
+      <div class="nav-right">
+        <span class="welcome" id="welcomeText"></span>
+        <a class="cart-link" href="index.html">Back to menu</a>
+        <button class="signout" id="signOut" type="button">Sign out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="order-page-main">
+    <div class="order-page-heading">
+      <p class="eyebrow">Ready when you are</p>
+      <h1>Your order</h1>
+      <p>Review your favourites and adjust quantities before placing your order.</p>
+    </div>
+    <section class="cart-panel order-summary-panel" aria-labelledby="summaryTitle">
+      <h2 id="summaryTitle">Order summary <span class="cart-count" id="cartCount">0</span></h2>
+      <div class="cart-items" id="cartItems" aria-live="polite"></div>
+      <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <div class="order-page-actions">
+        <button class="checkout-button" id="continuePayment" type="button">CONTINUE TO PAYMENT</button>
+        <a class="continue-shopping" href="index.html">Continue shopping</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>Quality Spice Telugu Kitchen · Bold flavours, happy hearts</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="session.js"></script>
+  <script src="order.js"></script>
+</body>
+</html>

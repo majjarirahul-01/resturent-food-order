@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff3e5">
+  <title>Delivery Tracking | Quality Spice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="wordmark" href="index.html" aria-label="Quality Spice home">Quality Spice<span>.</span></a>
+      <div class="nav-right">
+        <span class="welcome" id="welcomeText"></span>
+        <a class="cart-link" href="index.html">Back to menu</a>
+        <button class="signout" id="signOut" type="button">Sign out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="order-page-main">
+    <div class="order-page-heading">
+      <p class="eyebrow">Thanks for ordering with us</p>
+      <h1>Delivery tracking</h1>
+      <p>Your order is confirmed. Follow its progress below.</p>
+    </div>
+    <section class="cart-panel tracking-panel" aria-labelledby="trackingTitle">
+      <div class="tracking-header">
+        <div>
+          <h2 id="trackingTitle">Order received</h2>
+          <p id="orderNumber" class="tracking-detail"></p>
+        </div>
+        <span class="tracking-badge" id="paymentMethod"></span>
+      </div>
+      <p class="tracking-demo-note">Demo live tracking — order stages advance automatically. No restaurant system or courier location is connected.</p>
+      <div class="tracking-progress" role="progressbar" aria-label="Order progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+        <span id="trackingProgressBar"></span>
+      </div>
+      <p class="tracking-update" id="trackingUpdate" role="status" aria-live="polite"></p>
+      <ol class="tracking-timeline" id="trackingTimeline"></ol>
+      <div class="cart-total"><span>Order total</span><span id="trackingTotal"></span></div>
+      <a class="continue-shopping tracking-menu-link" href="index.html">Browse the menu again</a>
+    </section>
+  </main>
+
+  <footer>Quality Spice Telugu Kitchen · Bold flavours, happy hearts</footer>
+  <script src="session.js"></script>
+  <script src="tracking.js"></script>
+</body>
+</html>
