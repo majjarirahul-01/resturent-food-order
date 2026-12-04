@@ -35,11 +35,22 @@
       </div>
       <p class="tracking-demo-note">Demo live tracking — order stages advance automatically. No restaurant system or courier location is connected.</p>
       <div class="payment-result-details" id="deliveryDetails" aria-label="Delivery details"></div>
-      <div class="tracking-progress" role="progressbar" aria-label="Order progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+      <p class="tracking-eta" id="deliveryEta"></p>
+      <div class="tracking-progress" role="progressbar" aria-label="15-minute delivery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <span id="trackingProgressBar"></span>
+        <span class="tracking-bike" id="trackingBike" aria-hidden="true">
+          <svg viewBox="0 0 48 32" focusable="false">
+            <circle class="bike-wheel" cx="11" cy="23" r="5" />
+            <circle class="bike-wheel" cx="37" cy="23" r="5" />
+            <path class="bike-frame" d="M11 23h10l6-11h7l3 11h-8l-5-8h-5l-4 8" />
+            <circle class="bike-rider-head" cx="27" cy="5" r="3" />
+            <path class="bike-rider" d="m25 9-4 5 7 3 3-5m-9 2-4-1m11 1 4-4h5" />
+          </svg>
+        </span>
       </div>
       <p class="tracking-update" id="trackingUpdate" role="status" aria-live="polite"></p>
       <ol class="tracking-timeline" id="trackingTimeline"></ol>
+      <div class="summary-line discount-savings" id="trackingSavingsRow" hidden><span>You saved</span><strong id="trackingSavings"></strong></div>
       <div class="cart-total"><span>Order total</span><span id="trackingTotal"></span></div>
       <a class="continue-shopping tracking-menu-link" href="index.html">Browse the menu again</a>
     </section>

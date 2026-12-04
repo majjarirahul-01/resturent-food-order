@@ -6,6 +6,7 @@ if (!appSession || !appSession.name) {
 } else {
   const welcomeText = document.getElementById("welcomeText");
   const paymentTotal = document.getElementById("paymentTotal");
+  const paymentSavings = document.getElementById("paymentSavings");
   const checkoutItems = document.getElementById("checkoutItems");
   const toast = document.getElementById("toast");
   const upiDetails = document.getElementById("upiDetails");
@@ -19,7 +20,11 @@ if (!appSession || !appSession.name) {
   const total = appSession.cart.reduce(function (sum, item) {
     return sum + item.price * item.quantity;
   }, 0);
+  const originalTotal = appSession.cart.reduce(function (sum, item) {
+    return sum + item.originalPrice * item.quantity;
+  }, 0);
   paymentTotal.textContent = "₹" + total.toLocaleString("en-IN");
+  paymentSavings.textContent = "₹" + (originalTotal - total).toLocaleString("en-IN");
   appSession.cart.forEach(function (item) {
     const row = document.createElement("div");
     row.className = "checkout-item";
@@ -39,10 +44,15 @@ if (!appSession || !appSession.name) {
     name.textContent = item.name;
     const quantity = document.createElement("span");
     quantity.textContent = "Qty " + item.quantity;
+    const prices = document.createElement("div");
+    prices.className = "checkout-item-prices";
     const price = document.createElement("strong");
     price.textContent = "₹" + (item.price * item.quantity).toLocaleString("en-IN");
+    const originalPrice = document.createElement("del");
+    originalPrice.textContent = "₹" + (item.originalPrice * item.quantity).toLocaleString("en-IN");
+    prices.append(price, originalPrice);
     details.append(name, quantity);
-    row.append(details, price);
+    row.append(details, prices);
     checkoutItems.appendChild(row);
   });
   if (appSession.customerDetails) {
@@ -50,7 +60,7 @@ if (!appSession || !appSession.name) {
     deliveryPhone.value = appSession.customerDetails.phone;
     deliveryAddress.value = appSession.customerDetails.address;
   } else {
-    deliveryPhone.value = appSession.name.replace(/\D/g, "").slice(-10);
+    deliveryPhone.value = appSession.phone || appSession.name.replace(/\D/g, "").slice(-10);
   }
 
   function showToast(message) {

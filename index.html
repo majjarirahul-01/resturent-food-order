@@ -23,7 +23,7 @@
         </label>
         <div class="nav-right">
           <span class="welcome" id="welcomeText"></span>
-          <a class="cart-link" id="cartLink" href="order.html"><span class="cart-icon" aria-hidden="true">▱</span> Cart <span class="cart-count" id="cartCount">0</span></a>
+          <a class="cart-link" id="cartLink" href="order.html"><svg class="cart-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6" /><path d="M8 11h12M9 14h10" /><circle cx="10" cy="20" r="1" /><circle cx="19" cy="20" r="1" /></svg> Cart <span class="cart-count" id="cartCount">0</span></a>
           <button class="signout" id="signOut" type="button">Sign out</button>
         </div>
       </nav>
@@ -95,6 +95,14 @@
           <h3>How it's prepared</h3>
           <p class="dish-dialog-preparation" id="dishDialogPreparation"></p>
           <p class="dish-dialog-note">Preparation is a general guide; the exact recipe may vary.</p>
+          <section class="dish-reviews" aria-labelledby="dishReviewsTitle">
+            <div class="dish-review-heading">
+              <h3 id="dishReviewsTitle">Customer reviews</h3>
+            </div>
+            <p class="dish-review-empty">No customer reviews are available for this dish yet.</p>
+          </section>
+          <p class="dish-dialog-order-note">Review your cart and delivery details before confirming your order.</p>
+          <button class="button button-primary dish-dialog-order" id="placeDishOrder" type="button">PLACE ORDER <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </dialog>

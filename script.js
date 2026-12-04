@@ -33,11 +33,11 @@ const dishes = [
       { id: "belgian-chocolate-waffle", name: "Belgian Chocolate Waffle", category: "dessert", price: 190, image: "https://images.pexels.com/photos/7786846/pexels-photo-7786846.jpeg?auto=compress&cs=tinysrgb&w=900", description: "A golden Belgian waffle drizzled with chocolate sauce and finished with fresh berries." },
       { id: "gulab-jamun", name: "Gulab Jamun", category: "dessert", price: 110, image: "https://images.pexels.com/photos/7406887/pexels-photo-7406887.jpeg?auto=compress&cs=tinysrgb&w=900", description: "Soft milk-based dumplings soaked in warm cardamom sugar syrup." },
       { id: "rasgulla", name: "Rasgulla", category: "dessert", price: 120, image: "https://images.pexels.com/photos/35921862/pexels-photo-35921862.jpeg?auto=compress&cs=tinysrgb&w=900", description: "Light, spongy chenna balls served in delicate sugar syrup." },
-      { id: "jalebi", name: "Jalebi", category: "dessert", price: 100, image: "https://images.pexels.com/photos/39852669/pexels-photo-39852669.jpeg?auto=compress&cs=tinysrgb&w=900", description: "Crisp, golden spirals soaked in fragrant sugar syrup." },
+      { id: "jalebi", name: "Jalebi", category: "dessert", price: 150, image: "https://images.pexels.com/photos/39852669/pexels-photo-39852669.jpeg?auto=compress&cs=tinysrgb&w=900", description: "Crisp, golden spirals soaked in fragrant sugar syrup." },
       { id: "matka-kulfi", name: "Matka Kulfi", category: "dessert", price: 140, image: "https://images.pexels.com/photos/29699512/pexels-photo-29699512.jpeg?auto=compress&cs=tinysrgb&w=900", description: "Slow-churned, creamy Indian kulfi served in an earthen pot." },
       { id: "shahi-tukda", name: "Shahi Tukda", category: "dessert", price: 160, image: "https://images.pexels.com/photos/20446398/pexels-photo-20446398.jpeg?auto=compress&cs=tinysrgb&w=900", description: "Golden fried bread layered with saffron rabri and crunchy nuts." },
       { id: "shawarma", name: "Chicken Shawarma", category: "non-veg", price: 120, image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=85", description: "Marinated chicken wrapped in flatbread with vegetables, garlic sauce and fries." },
-      { id: "fried-chicken", name: "Andhra Fried Chicken", category: "non-veg", price: 160, image: "https://tse4.mm.bing.net/th/id/OIP.0t9vcRN20Q40N7_aRBFcrAHaEQ?r=0&pid=Api&h=220&P=0", description: "Chicken pieces marinated in chilli and spices, then deep-fried until crisp." },
+      { id: "fried-chicken", name: "Andhra Fried Chicken", category: "non-veg", price: 260, image: "https://tse4.mm.bing.net/th/id/OIP.0t9vcRN20Q40N7_aRBFcrAHaEQ?r=0&pid=Api&h=220&P=0", description: "Chicken pieces marinated in chilli and spices, then deep-fried until crisp." },
       { id: "vennela-banana-milkshake", name: "Vanilla Banana Milkshake", category: "drink", price: 170, image: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=900&q=85", description: "Creamy banana milkshake blended with vanilla and chilled milk." },
       { id: "majjiga", name: "Spiced Majjiga", category: "drink", price: 70, image: "https://tse1.mm.bing.net/th/id/OIP.ADo1y5Dy_X-qbf7-gKen_AHaHa?r=0&pid=Api&h=220&P=0", description: "Chilled buttermilk blended with ginger, green chilli and fresh curry leaves." },
       { id: "mango-lassi", name: "Mango Lassi", category: "drink", price: 120, image: "https://tse3.mm.bing.net/th/id/OIP._A7Y7jPSZtDmftQ0iUF3TwHaFS?r=0&pid=Api&h=220&P=0", description: "A cool, creamy yoghurt drink blended with sweet mango." },
@@ -83,6 +83,11 @@ const dishes = [
       { id: "turkey-fry", name: "Turkey Fry", category: "non-veg", price: 430, image: "https://tse1.mm.bing.net/th/id/OIP.l_2dSZ-56OgRaBdITbtPYgHaE6?r=0&pid=Api&h=220&P=0", description: "Turkey pieces roasted with Andhra spices and crisp onions." }
     ];
 
+    dishes.forEach(function (dish) {
+      dish.originalPrice = dish.price;
+      dish.price = QualitySpiceSession.getDiscountedPrice(dish.originalPrice);
+    });
+
     const cart = new Map();
     const site = document.getElementById("site");
     const welcomeText = document.getElementById("welcomeText");
@@ -100,6 +105,7 @@ const dishes = [
     let showSavedOnly = false;
     let toastTimer;
     const favorites = new Set();
+    let selectedDishId = null;
 
     const appSession = QualitySpiceSession.read();
     if (!appSession || !appSession.name) {
@@ -227,11 +233,15 @@ const dishes = [
           '<div class="dish-media">' +
           '<button class="dish-image-button" type="button" data-details="' + dish.id + '" aria-label="View details for ' + dish.name + '">' +
           '<img class="dish-art" src="' + dish.image + '" alt="' + dish.name + '" loading="lazy" width="640" height="420" onerror="this.onerror=null;this.classList.add(\'image-unavailable\');this.alt=\'Image unavailable\';this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 640 420%22%3E%3Crect width=%22640%22 height=%22420%22 fill=%22%23f3eee8%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2228%22 fill=%22%236a625a%22%3EImage%20unavailable%3C/text%3E%3C/svg%3E\'"></button>' +
+          '<span class="dish-discount-badge">' + QualitySpiceSession.discountPercent + '% OFF</span>' +
           '<button class="favorite-button' + (saved ? ' is-saved' : '') + '" type="button" data-favorite="' + dish.id + '" aria-label="' + (saved ? 'Remove ' + dish.name + ' from saved dishes' : 'Save ' + dish.name) + '" aria-pressed="' + saved + '"><span aria-hidden="true">' + (saved ? '♥' : '♡') + '</span></button>' +
           '</div><div class="dish-info"><div class="dish-meta"><span class="dietary-mark ' + (dish.category === "veg" ? "is-veg" : dish.category === "non-veg" ? "is-non-veg" : "is-other") + '" aria-hidden="true"></span>' + dietaryLabel + '</div>' +
-          '<div class="dish-title-row"><h3><button class="dish-details-button" type="button" data-details="' + dish.id + '">' + dish.name + '</button></h3><span class="price">' + formatPrice(dish.price) + '</span></div>' +
+          '<div class="dish-title-row"><h3><button class="dish-details-button" type="button" data-details="' + dish.id + '">' + dish.name + '</button></h3><span class="dish-pricing"><span class="price">' + formatPrice(dish.price) + '</span><del class="original-price">' + formatPrice(dish.originalPrice) + '</del></span></div>' +
           '<p class="dish-description">' + dish.description + '</p>' +
-          '<button class="add-button" type="button" data-add="' + dish.id + '">' + (quantity ? "ADD ANOTHER · " + quantity + " IN CART" : "ADD TO CART") + '</button></div></article>';
+          '<div class="dish-actions">' +
+          '<button class="add-button" type="button" data-add="' + dish.id + '" aria-label="' + (quantity ? "Add another " : "Add ") + dish.name + ' to cart">ADD TO CART</button>' +
+          '<button class="place-order-button" type="button" data-order="' + dish.id + '" aria-label="Place order for ' + dish.name + '">PLACE ORDER</button>' +
+          '</div></div></article>';
       }).join("");
     }
 
@@ -281,9 +291,23 @@ const dishes = [
       const items = Array.from(cart.entries()).map(function (entry) {
         const dish = dishes.find(function (item) { return item.id === entry[0]; });
         if (!dish) throw new Error("Cannot save an unknown menu item: " + entry[0]);
-        return { id: dish.id, name: dish.name, price: dish.price, quantity: entry[1], image: dish.image };
+        return {
+          id: dish.id,
+          name: dish.name,
+          price: dish.price,
+          originalPrice: dish.originalPrice,
+          quantity: entry[1],
+          image: dish.image
+        };
       });
       if (appSession) QualitySpiceSession.setCart(items);
+    }
+
+    function startOrder(dish, destination) {
+      if (!dish) throw new Error("Choose a menu item before starting an order.");
+      cart.set(dish.id, (cart.get(dish.id) || 0) + 1);
+      renderCart();
+      window.location.href = destination;
     }
 
     let dishDialogScrollY = 0;
@@ -305,6 +329,7 @@ const dishes = [
         const dish = dishes.find(function (item) { return item.id === detailsButton.dataset.details; });
         if (!dish) throw new Error("Cannot show details for an unknown menu item: " + detailsButton.dataset.details);
 
+        selectedDishId = dish.id;
         const dishDialog = document.getElementById("dishDialog");
         const dialogImage = document.getElementById("dishDialogImage");
         dialogImage.src = dish.image;
@@ -318,7 +343,16 @@ const dishes = [
         dialogImage.classList.remove("image-unavailable");
         document.getElementById("dishDialogCategory").textContent = dish.category.replace("-", " ");
         document.getElementById("dishDialogTitle").textContent = dish.name;
-        document.getElementById("dishDialogPrice").textContent = formatPrice(dish.price);
+        const dialogPrice = document.getElementById("dishDialogPrice");
+        const currentPrice = document.createElement("strong");
+        currentPrice.textContent = formatPrice(dish.price);
+        const originalPrice = document.createElement("del");
+        originalPrice.className = "original-price";
+        originalPrice.textContent = formatPrice(dish.originalPrice);
+        const discount = document.createElement("span");
+        discount.className = "discount-caption";
+        discount.textContent = QualitySpiceSession.discountPercent + "% off";
+        dialogPrice.replaceChildren(currentPrice, originalPrice, discount);
         document.getElementById("dishDialogDescription").textContent = dish.description;
         document.getElementById("dishDialogPreparation").textContent = getPreparation(dish);
         dishDialogScrollY = window.scrollY;
@@ -331,13 +365,21 @@ const dishes = [
       }
 
       const button = event.target.closest("[data-add]");
-      if (!button) return;
-      const id = button.dataset.add;
-      cart.set(id, (cart.get(id) || 0) + 1);
-      renderCart();
-      renderMenu();
-      const dish = dishes.find(function (item) { return item.id === id; });
-      showToast(dish.name + " added to your cart.");
+      if (button) {
+        const dish = dishes.find(function (item) { return item.id === button.dataset.add; });
+        if (!dish) throw new Error("Cannot add an unknown menu item: " + button.dataset.add);
+        cart.set(dish.id, (cart.get(dish.id) || 0) + 1);
+        renderCart();
+        renderMenu();
+        showToast(dish.name + " added to your cart.");
+        return;
+      }
+
+      const orderButton = event.target.closest("[data-order]");
+      if (orderButton) {
+        const dish = dishes.find(function (item) { return item.id === orderButton.dataset.order; });
+        startOrder(dish, "payment.html");
+      }
     });
 
     const dishDetailsDialog = document.getElementById("dishDialog");
@@ -359,6 +401,13 @@ const dishes = [
 
     dishDetailsDialog.addEventListener("click", function (event) {
       if (event.target === dishDetailsDialog) dishDetailsDialog.close();
+    });
+
+    document.getElementById("placeDishOrder").addEventListener("click", function () {
+      const dish = dishes.find(function (item) { return item.id === selectedDishId; });
+      if (!dish) throw new Error("Choose a menu item before starting an order.");
+      dishDetailsDialog.close();
+      startOrder(dish, "payment.html");
     });
 
     document.getElementById("signOut").addEventListener("click", function () {

@@ -23,6 +23,13 @@ if (!appSession || !appSession.name) {
   document.getElementById("paymentMethod").textContent = paymentMethods[order.paymentMethod];
   document.getElementById("paymentTotal").textContent =
     "₹" + order.total.toLocaleString("en-IN");
+  const savings = order.items.reduce(function (total, item) {
+    return total + Math.max(0, (item.originalPrice || item.price) - item.price) * item.quantity;
+  }, 0);
+  if (savings > 0) {
+    document.getElementById("discountSavings").textContent = "₹" + savings.toLocaleString("en-IN");
+    document.getElementById("discountSavingsRow").hidden = false;
+  }
   if (order.customerDetails) {
     document.getElementById("deliveryAddress").textContent =
       order.customerDetails.fullName + " · " + order.customerDetails.address;

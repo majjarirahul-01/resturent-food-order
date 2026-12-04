@@ -6,6 +6,7 @@ if (!appSession || !appSession.name) {
   const cartItems = document.getElementById("cartItems");
   const cartCount = document.getElementById("cartCount");
   const cartTotal = document.getElementById("cartTotal");
+  const cartSavings = document.getElementById("cartSavings");
   const continuePayment = document.getElementById("continuePayment");
   const toast = document.getElementById("toast");
   const cart = new Map(appSession.cart.map(function (item) {
@@ -26,11 +27,13 @@ if (!appSession || !appSession.name) {
   function renderCart() {
     let totalItems = 0;
     let totalPrice = 0;
+    let originalTotal = 0;
     cartItems.textContent = "";
 
     cart.forEach(function (item) {
       totalItems += item.quantity;
       totalPrice += item.price * item.quantity;
+      originalTotal += item.originalPrice * item.quantity;
 
       const row = document.createElement("div");
       row.className = "cart-row";
@@ -48,9 +51,17 @@ if (!appSession || !appSession.name) {
       const details = document.createElement("div");
       details.className = "cart-item-details";
       details.textContent = item.name;
-      const price = document.createElement("small");
-      price.textContent = formatPrice(item.price) + " each";
-      details.appendChild(price);
+      const unitPrices = document.createElement("small");
+      unitPrices.className = "cart-unit-prices";
+      const unitSalePrice = document.createElement("strong");
+      unitSalePrice.textContent = formatPrice(item.price) + " each";
+      const unitOriginalPrice = document.createElement("del");
+      unitOriginalPrice.textContent = formatPrice(item.originalPrice) + " each";
+      const unitDiscount = document.createElement("span");
+      unitDiscount.className = "discount-caption";
+      unitDiscount.textContent = QualitySpiceSession.discountPercent + "% off";
+      unitPrices.append(unitSalePrice, unitOriginalPrice, unitDiscount);
+      details.appendChild(unitPrices);
 
       const controls = document.createElement("div");
       controls.className = "quantity-controls";
@@ -68,9 +79,14 @@ if (!appSession || !appSession.name) {
       addButton.dataset.delta = "1";
       addButton.setAttribute("aria-label", "Add one " + item.name);
       addButton.textContent = "+";
+      const linePrices = document.createElement("div");
+      linePrices.className = "cart-line-prices";
       const linePrice = document.createElement("strong");
       linePrice.className = "cart-line-price";
       linePrice.textContent = formatPrice(item.price * item.quantity);
+      const originalLinePrice = document.createElement("del");
+      originalLinePrice.textContent = formatPrice(item.originalPrice * item.quantity);
+      linePrices.append(linePrice, originalLinePrice);
       const removeItemButton = document.createElement("button");
       removeItemButton.type = "button";
       removeItemButton.className = "remove-item";
@@ -78,7 +94,7 @@ if (!appSession || !appSession.name) {
       removeItemButton.setAttribute("aria-label", "Remove " + item.name + " from your cart");
       removeItemButton.textContent = "Remove";
       controls.append(removeButton, quantity, addButton, removeItemButton);
-      row.append(details, linePrice, controls);
+      row.append(details, linePrices, controls);
       cartItems.appendChild(row);
     });
 
@@ -99,6 +115,7 @@ if (!appSession || !appSession.name) {
 
     cartCount.textContent = totalItems;
     cartTotal.textContent = formatPrice(totalPrice);
+    cartSavings.textContent = formatPrice(originalTotal - totalPrice);
     continuePayment.disabled = cart.size === 0;
   }
 

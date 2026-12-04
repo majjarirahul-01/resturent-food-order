@@ -1,17 +1,37 @@
 (function (global) {
   const sessionPrefix = "quality-spice:";
+  const discountPercent = 10;
+
+  function getDiscountedPrice(originalPrice) {
+    if (!Number.isFinite(originalPrice) || originalPrice < 0) {
+      throw new Error("The original menu price is not valid.");
+    }
+    return Math.max(0, Math.round(originalPrice * (100 - discountPercent)) / 100);
+  }
 
   function validateCart(cart) {
     if (!Array.isArray(cart)) throw new Error("The saved order is not valid.");
     cart.forEach(function (item) {
       if (!item || typeof item.id !== "string" || typeof item.name !== "string" ||
           !Number.isFinite(item.price) || item.price < 0 ||
+          (item.originalPrice !== undefined &&
+            (!Number.isFinite(item.originalPrice) || item.originalPrice < item.price)) ||
           !Number.isInteger(item.quantity) || item.quantity < 1 ||
           (item.image !== undefined && typeof item.image !== "string")) {
         throw new Error("The saved order contains an invalid item.");
       }
     });
     return cart;
+  }
+
+  function normalizeCartPrices(cart) {
+    return cart.map(function (item) {
+      if (item.originalPrice !== undefined) return item;
+      return Object.assign({}, item, {
+        originalPrice: item.price,
+        price: getDiscountedPrice(item.price)
+      });
+    });
   }
 
   function validateOrder(order) {
@@ -49,11 +69,17 @@
     return favorites;
   }
 
+  function validatePhone(phone) {
+    if (phone === undefined || phone === null) return "";
+    if (typeof phone !== "string") throw new Error("The saved mobile number is not valid.");
+    return phone;
+  }
+
   function read() {
     if (!window.name.startsWith(sessionPrefix)) return null;
     const stored = window.name.slice(sessionPrefix.length);
     if (!stored.startsWith("{")) {
-      return { name: stored, cart: [], order: null, customerDetails: null, favorites: [] };
+      return { name: stored, phone: "", cart: [], order: null, customerDetails: null, favorites: [] };
     }
 
     const session = JSON.parse(stored);
@@ -62,7 +88,8 @@
     }
     return {
       name: session.name,
-      cart: validateCart(session.cart || []),
+      phone: validatePhone(session.phone),
+      cart: normalizeCartPrices(validateCart(session.cart || [])),
       order: validateOrder(session.order || null),
       customerDetails: validateCustomerDetails(session.customerDetails || null),
       favorites: validateFavorites(session.favorites || [])
@@ -72,7 +99,8 @@
   function write(session) {
     const savedSession = {
       name: session.name,
-      cart: validateCart(session.cart),
+      phone: validatePhone(session.phone),
+      cart: normalizeCartPrices(validateCart(session.cart)),
       order: validateOrder(session.order || null),
       customerDetails: validateCustomerDetails(session.customerDetails || null),
       favorites: validateFavorites(session.favorites || [])
@@ -81,9 +109,11 @@
   }
 
   global.QualitySpiceSession = {
+    discountPercent: discountPercent,
+    getDiscountedPrice: getDiscountedPrice,
     read: read,
-    signIn: function (name) {
-      write({ name: name, cart: [], order: null, customerDetails: null, favorites: [] });
+    signIn: function (name, phone) {
+      write({ name: name, phone: phone, cart: [], order: null, customerDetails: null, favorites: [] });
     },
     setCart: function (cart) {
       const session = read();
@@ -131,6 +161,7 @@
       };
       write({
         name: session.name,
+        phone: session.phone,
         cart: [],
         order: order,
         customerDetails: session.customerDetails,
