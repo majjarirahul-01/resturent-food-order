@@ -6,6 +6,7 @@ if (!appSession || !appSession.name) {
   const cartItems = document.getElementById("cartItems");
   const cartCount = document.getElementById("cartCount");
   const cartTotal = document.getElementById("cartTotal");
+  const continuePayment = document.getElementById("continuePayment");
   const toast = document.getElementById("toast");
   const cart = new Map(appSession.cart.map(function (item) {
     return [item.id, item];
@@ -33,10 +34,22 @@ if (!appSession || !appSession.name) {
 
       const row = document.createElement("div");
       row.className = "cart-row";
+      if (item.image) {
+        const image = document.createElement("img");
+        image.className = "cart-item-image";
+        image.src = item.image;
+        image.alt = "";
+        image.loading = "lazy";
+        image.width = 88;
+        image.height = 88;
+        image.addEventListener("error", function () { image.hidden = true; }, { once: true });
+        row.appendChild(image);
+      }
       const details = document.createElement("div");
+      details.className = "cart-item-details";
       details.textContent = item.name;
       const price = document.createElement("small");
-      price.textContent = formatPrice(item.price * item.quantity);
+      price.textContent = formatPrice(item.price) + " each";
       details.appendChild(price);
 
       const controls = document.createElement("div");
@@ -55,20 +68,38 @@ if (!appSession || !appSession.name) {
       addButton.dataset.delta = "1";
       addButton.setAttribute("aria-label", "Add one " + item.name);
       addButton.textContent = "+";
-      controls.append(removeButton, quantity, addButton);
-      row.append(details, controls);
+      const linePrice = document.createElement("strong");
+      linePrice.className = "cart-line-price";
+      linePrice.textContent = formatPrice(item.price * item.quantity);
+      const removeItemButton = document.createElement("button");
+      removeItemButton.type = "button";
+      removeItemButton.className = "remove-item";
+      removeItemButton.dataset.remove = item.id;
+      removeItemButton.setAttribute("aria-label", "Remove " + item.name + " from your cart");
+      removeItemButton.textContent = "Remove";
+      controls.append(removeButton, quantity, addButton, removeItemButton);
+      row.append(details, linePrice, controls);
       cartItems.appendChild(row);
     });
 
     if (cart.size === 0) {
+      const emptyState = document.createElement("div");
+      emptyState.className = "empty-cart-state";
+      const heading = document.createElement("h3");
+      heading.textContent = "Your cart is waiting";
       const emptyMessage = document.createElement("p");
-      emptyMessage.className = "empty-cart";
-      emptyMessage.textContent = "Your order is empty. Choose something delicious from the menu.";
-      cartItems.appendChild(emptyMessage);
+      emptyMessage.textContent = "Pick a favourite from our Andhra kitchen and it’ll show up here.";
+      const browseLink = document.createElement("a");
+      browseLink.className = "button button-primary";
+      browseLink.href = "index.html#menuTitle";
+      browseLink.textContent = "Browse the menu";
+      emptyState.append(heading, emptyMessage, browseLink);
+      cartItems.appendChild(emptyState);
     }
 
     cartCount.textContent = totalItems;
     cartTotal.textContent = formatPrice(totalPrice);
+    continuePayment.disabled = cart.size === 0;
   }
 
   function showToast(message) {
@@ -79,6 +110,15 @@ if (!appSession || !appSession.name) {
   }
 
   cartItems.addEventListener("click", function (event) {
+    const removeButton = event.target.closest("[data-remove]");
+    if (removeButton) {
+      cart.delete(removeButton.dataset.remove);
+      saveCart();
+      renderCart();
+      showToast("Item removed from your cart.");
+      return;
+    }
+
     const button = event.target.closest("[data-change]");
     if (!button) return;
     const item = cart.get(button.dataset.change);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff3e5">
+  <meta name="theme-color" content="#fffaf5">
   <title>Payment | Spicy Adda</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -21,88 +21,69 @@
 
   <main class="order-page-main">
     <div class="order-page-heading">
-      <p class="eyebrow">One last step</p>
-      <h1>Payment</h1>
-      <p>Choose how you would like to pay for your order.</p>
+      <p class="eyebrow">DELIVERY & PAYMENT · DEMO</p>
+      <h1>Delivery & payment</h1>
+      <p>Add your delivery details and choose a demo payment method.</p>
     </div>
-    <section class="cart-panel order-summary-panel" aria-labelledby="paymentTitle">
-      <h2 id="paymentTitle">Choose a payment method</h2>
-      <p class="payment-note"> checkout only — do not enter real banking or card information. No payment will be processed.</p>
-      <fieldset class="delivery-section">
-        <legend>Delivery details</legend>
-        <div class="delivery-detail-grid">
-          <div class="field">
-            <label for="fullName">Full name</label>
-            <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Your full name" required>
+    <ol class="checkout-steps" aria-label="Checkout progress">
+      <li><span>1</span> Cart</li><li class="is-current"><span>2</span> Delivery & payment</li><li><span>3</span> Confirmation</li>
+    </ol>
+    <section class="checkout-grid" aria-labelledby="paymentTitle">
+      <div class="checkout-card checkout-form-card">
+        <h2 id="paymentTitle">Delivery details</h2>
+        <fieldset class="delivery-section">
+          <legend class="visually-hidden">Your delivery information</legend>
+          <div class="delivery-detail-grid">
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Your full name" required>
+            </div>
+            <div class="field">
+              <label for="deliveryPhone">Mobile number</label>
+              <input id="deliveryPhone" name="deliveryPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required>
+            </div>
+            <div class="field delivery-address-field">
+              <label for="deliveryAddress">Delivery address</label>
+              <textarea id="deliveryAddress" name="deliveryAddress" autocomplete="street-address" rows="3" placeholder="House / flat, street, area, city and PIN code" required></textarea>
+            </div>
           </div>
-          <div class="field">
-            <label for="deliveryPhone">Mobile number</label>
-            <input id="deliveryPhone" name="deliveryPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required>
+        </fieldset>
+        <fieldset class="payment-section">
+          <legend>Choose payment method</legend>
+          <div class="payment-options">
+            <label class="payment-option"><input type="radio" name="paymentMethod" value="upi" checked><span>UPI</span></label>
+            <label class="payment-option"><input type="radio" name="paymentMethod" value="card"><span>Debit card</span></label>
+            <label class="payment-option"><input type="radio" name="paymentMethod" value="cash"><span>Cash on delivery</span></label>
           </div>
-          <div class="field delivery-address-field">
-            <label for="deliveryAddress">Address</label>
-            <textarea id="deliveryAddress" name="deliveryAddress" autocomplete="street-address" rows="3" placeholder="House / flat, street, area, city and PIN code" required></textarea>
+        </fieldset>
+        <div class="payment-details" id="upiDetails">
+          <h3>UPI details</h3>
+          <div class="field"><label for="upiId">UPI ID</label><input id="upiId" name="upiId" type="text" inputmode="email" autocomplete="off" placeholder="name@bank"></div>
+        </div>
+        <div class="payment-details" id="cardDetails" hidden>
+          <h3>Debit card details</h3>
+          <div class="payment-detail-grid">
+            <div class="field"><label for="bankName">Bank name</label><input id="bankName" name="bankName" type="text" autocomplete="off" placeholder="Your bank"></div>
+            <div class="field"><label for="cardholderName">Cardholder name</label><input id="cardholderName" name="cardholderName" type="text" autocomplete="cc-name" placeholder="Name on card"></div>
+            <div class="field"><label for="cardNumber">Card number</label><input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="Demo only — do not enter real details"></div>
+            <div class="field"><label for="expiryDate">Expiry date</label><input id="expiryDate" name="expiryDate" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY"></div>
+            <div class="field"><label for="cvv">CVV</label><input id="cvv" name="cvv" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="***"></div>
           </div>
         </div>
-      </fieldset>
-      <fieldset class="payment-section">
-        <legend class="visually-hidden">Payment method</legend>
-        <div class="payment-options">
-          <label class="payment-option">
-            <input type="radio" name="paymentMethod" value="upi" checked>
-            <span>UPI</span>
-          </label>
-          <label class="payment-option">
-            <input type="radio" name="paymentMethod" value="card">
-            <span>Debit card</span>
-          </label>
-          <label class="payment-option">
-            <input type="radio" name="paymentMethod" value="cash">
-            <span>Cash on delivery</span>
-          </label>
-        </div>
-      </fieldset>
-      <div class="" id="upiDetails">
-        <h3>UPI details</h3>
-        <div class="field">
-          <label for="upiId">UPI ID</label>
-          <input id="upiId" name="upiId" type="text" inputmode="email" autocomplete="off" placeholder="name@bank">
-        </div>
+        <p class="payment-note"><span aria-hidden="true">ⓘ</span> Demo checkout only. Never enter real banking or card details; no payment is processed.</p>
       </div>
-      <div class="payment-details" id="cardDetails" hidden>
-        <h3>Debit card details</h3>
-        <div class="payment-detail-grid">
-          <div class="field">
-            <label for="bankName">Bank name</label>
-            <input id="bankName" name="bankName" type="text" autocomplete="off" placeholder="Your bank">
-          </div>
-          <div class="field">
-            <label for="cardholderName">Cardholder name</label>
-            <input id="cardholderName" name="cardholderName" type="text" autocomplete="cc-name" placeholder="Name on card">
-          </div>
-          <div class="field">
-            <label for="cardNumber">Card number</label>
-            <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000">
-          </div>
-          <div class="field">
-            <label for="expiryDate">Expiry date</label>
-            <input id="expiryDate" name="expiryDate" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY">
-          </div>
-          <div class="field">
-            <label for="cvv">CVV</label>
-            <input id="cvv" name="cvv" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="***">
-          </div>
-        </div>
-      </div>
-      <div class="cart-total"><span>Order total</span><span id="paymentTotal">₹0</span></div>
-      <div class="order-page-actions">
-        <button class="checkout-button" id="confirmPayment" type="button">CONFIRM PAYMENT</button>
-        <a class="continue-shopping" href="order.html">Back to order summary</a>
-      </div>
+      <aside class="checkout-card checkout-summary" aria-label="Order summary">
+        <div class="summary-heading"><div><p class="summary-kicker">YOUR ORDER</p><h2>Order summary</h2></div><a href="order.html">Edit</a></div>
+        <div class="checkout-items" id="checkoutItems"></div>
+        <div class="summary-line"><span>Item subtotal</span><strong id="paymentTotal">₹0</strong></div>
+        <p class="summary-note">No extra fees are applied in this demo checkout.</p>
+        <button class="checkout-button" id="confirmPayment" type="button">PLACE DEMO ORDER <span aria-hidden="true">→</span></button>
+        <a class="continue-shopping" href="order.html">← Back to cart</a>
+      </aside>
     </section>
   </main>
 
-  <footer>Spicy Adda Telugu Kitchen · Bold flavours, happy hearts</footer>
+  <footer class="site-footer"><div class="footer-inner"><a class="wordmark footer-wordmark" href="index.html">Spicy Adda<span>.</span></a><p>Telugu flavours, made with care.</p><small>Demo checkout · No real payment is processed</small></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="session.js"></script>
   <script src="payment.js"></script>

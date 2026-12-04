@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff3e5">
+  <meta name="theme-color" content="#fffaf5">
   <title>Your Order | Spicy Adda</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <nav class="nav" aria-label="Main navigation">
-      <a class="wordmark" href="index.html" aria-label="Quality Spice home">Spicy Adda<span>.</span></a>
+      <a class="wordmark" href="index.html" aria-label="Spicy Adda home">Spicy Adda<span>.</span></a>
       <div class="nav-right">
         <span class="welcome" id="welcomeText"></span>
         <a class="cart-link" href="index.html">Back to menu</a>
@@ -21,22 +21,30 @@
 
   <main class="order-page-main">
     <div class="order-page-heading">
-      <p class="eyebrow">Ready when you are</p>
-      <h1>Your order</h1>
-      <p>Review your favourites and adjust quantities before placing your order.</p>
+      <p class="eyebrow">YOUR SPICY ADDA BAG</p>
+      <h1>Your cart</h1>
+      <p>Review your dishes, then continue to delivery and payment.</p>
     </div>
-    <section class="cart-panel order-summary-panel" aria-labelledby="summaryTitle">
-      <h2 id="summaryTitle">Order summary <span class="cart-count" id="cartCount">0</span></h2>
-      <div class="cart-items" id="cartItems" aria-live="polite"></div>
-      <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
-      <div class="order-page-actions">
-        <button class="checkout-button" id="continuePayment" type="button">CONTINUE TO PAYMENT</button>
-        <a class="continue-shopping" href="index.html">Continue shopping</a>
+    <ol class="checkout-steps" aria-label="Checkout progress">
+      <li class="is-current"><span>1</span> Cart</li><li><span>2</span> Delivery & payment</li><li><span>3</span> Confirmation</li>
+    </ol>
+    <section class="cart-panel order-summary-panel cart-layout" aria-labelledby="summaryTitle">
+      <div class="cart-list-pane">
+        <h2 id="summaryTitle">Your dishes <span class="cart-count" id="cartCount">0</span></h2>
+        <div class="cart-items" id="cartItems" aria-live="polite"></div>
+        <a class="continue-shopping" href="index.html">← Add more from the menu</a>
       </div>
+      <aside class="cart-summary" aria-label="Order total">
+        <p class="summary-kicker">ORDER SUMMARY</p>
+        <h2>Almost there</h2>
+        <div class="summary-line"><span>Item subtotal</span><strong id="cartTotal">₹0</strong></div>
+        <p class="summary-note">Delivery and payment details are collected in the next step. No additional fees are applied in this demo.</p>
+        <button class="checkout-button" id="continuePayment" type="button">CONTINUE TO CHECKOUT <span aria-hidden="true">→</span></button>
+      </aside>
     </section>
   </main>
 
-  <footer>Quality Spice Telugu Kitchen · Bold flavours, happy hearts</footer>
+  <footer class="site-footer"><div class="footer-inner"><a class="wordmark footer-wordmark" href="index.html">Spicy Adda<span>.</span></a><p>Telugu flavours, made with care.</p><small>Demo checkout · No real payment is processed</small></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="session.js"></script>
   <script src="order.js"></script>

@@ -6,6 +6,7 @@ if (!appSession || !appSession.name) {
 } else {
   const welcomeText = document.getElementById("welcomeText");
   const paymentTotal = document.getElementById("paymentTotal");
+  const checkoutItems = document.getElementById("checkoutItems");
   const toast = document.getElementById("toast");
   const upiDetails = document.getElementById("upiDetails");
   const cardDetails = document.getElementById("cardDetails");
@@ -19,6 +20,31 @@ if (!appSession || !appSession.name) {
     return sum + item.price * item.quantity;
   }, 0);
   paymentTotal.textContent = "₹" + total.toLocaleString("en-IN");
+  appSession.cart.forEach(function (item) {
+    const row = document.createElement("div");
+    row.className = "checkout-item";
+    if (item.image) {
+      const image = document.createElement("img");
+      image.src = item.image;
+      image.alt = "";
+      image.width = 52;
+      image.height = 52;
+      image.loading = "lazy";
+      image.addEventListener("error", function () { image.hidden = true; }, { once: true });
+      row.appendChild(image);
+    }
+    const details = document.createElement("div");
+    details.className = "checkout-item-details";
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+    const quantity = document.createElement("span");
+    quantity.textContent = "Qty " + item.quantity;
+    const price = document.createElement("strong");
+    price.textContent = "₹" + (item.price * item.quantity).toLocaleString("en-IN");
+    details.append(name, quantity);
+    row.append(details, price);
+    checkoutItems.appendChild(row);
+  });
   if (appSession.customerDetails) {
     fullName.value = appSession.customerDetails.fullName;
     deliveryPhone.value = appSession.customerDetails.phone;

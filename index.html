@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff3e5">
+  <meta name="theme-color" content="#fffaf5">
   <title>Spicy Adda | Andhra Kitchen</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,14 +11,19 @@
   <div class="site" id="site" hidden>
     <header>
       <nav class="nav" aria-label="Main navigation">
-        <a class="wordmark" href="#" aria-label="Spicy Adda home">Spicy Adda<span>.</span></a>
+        <a class="wordmark" href="index.html" aria-label="Spicy Adda home">Spicy Adda<span>.</span></a>
+        <div class="nav-location">
+          <span class="location-mark" aria-hidden="true">⌖</span>
+          <span><small>ORDERING FROM</small><strong>Spicy Adda Kitchen</strong></span>
+        </div>
         <label class="menu-search">
           <span class="visually-hidden">Search the menu</span>
-          <input id="menuSearch" type="search" autocomplete="off" placeholder="Search menu...">
+          <span class="search-mark" aria-hidden="true">⌕</span>
+          <input id="menuSearch" type="search" autocomplete="off" placeholder="Search dishes, e.g. biryani">
         </label>
         <div class="nav-right">
-          <span class="welcome" id="welcomeText">Welcome to Spicy Adda</span>
-          <a class="cart-link" id="cartLink" href="order.html">Your order <span class="cart-count" id="cartCount">0</span></a>
+          <span class="welcome" id="welcomeText"></span>
+          <a class="cart-link" id="cartLink" href="order.html"><span class="cart-icon" aria-hidden="true">▱</span> Cart <span class="cart-count" id="cartCount">0</span></a>
           <button class="signout" id="signOut" type="button">Sign out</button>
         </div>
       </nav>
@@ -26,37 +31,53 @@
 
     <section class="hero">
       <div class="hero-inner">
-        <p class="eyebrow">From our kitchen  to yours</p>
-        <h2>Big flavour,<br>Andhra style.</h2>
-        <p>Dig into fiery curries, fragrant spices and homestyle Telugu favourites, freshly prepared with the bold flavours Andhra is famous for.</p>
+        <p class="eyebrow">TELUGU KITCHEN · MADE WITH HEART</p>
+        <h1>Andhra’s boldest<br>flavours, delivered.</h1>
+        <p>Slow-cooked biryanis, fiery curries and the comfort of a home-style meal — all from one very proud Telugu kitchen.</p>
         <div class="hero-actions">
-          <a class="hero-cta" href="#menuTitle">Explore the menu <span aria-hidden="true">→</span></a>
-          <span class="hero-tag">✦ Freshly made · Full of spice</span>
+          <a class="button button-primary hero-cta" href="#menuTitle">Explore the menu <span aria-hidden="true">→</span></a>
+          <span class="hero-tag"><span aria-hidden="true">✦</span> Freshly made · Full of spice</span>
         </div>
       </div>
-      <div class="hero-video-frame" aria-hidden="true">
-        <video class="hero-video" muted loop playsinline preload="metadata" poster="https://images.pexels.com/videos/40342175/amsterdam-indian-cuisine-indian-food-40342175.jpeg?cs=tinysrgb&amp;dpr=1&amp;w=500">
-          <source src="https://videos.pexels.com/video-files/40342175/17234172_1920_1080_30fps.mp4" type="video/mp4">
-        </video>
-      </div>
+      <div class="hero-caption"><span class="hero-caption-dot"></span> A little heat. A lot of heart.</div>
     </section>
 
     <main>
-      <section class="menu-section" aria-labelledby="menuTitle">
+      <section class="promise-row" aria-label="About our kitchen">
+        <div class="promise-item"><span class="promise-icon" aria-hidden="true">✳</span><span><strong>Telugu at heart</strong><small>Recipes rooted in Andhra</small></span></div>
+        <div class="promise-item"><span class="promise-icon" aria-hidden="true">◷</span><span><strong>Made to order</strong><small>Cooked fresh for your table</small></span></div>
+        <div class="promise-item"><span class="promise-icon" aria-hidden="true">♡</span><span><strong>Comfort, delivered</strong><small>From our kitchen to yours</small></span></div>
+      </section>
+
+      <section class="menu-section" aria-labelledby="menuTitle" id="menu">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Hot, hearty & homestyle</p>
-            <h2 id="menuTitle">Andhra favourites</h2>
+            <p class="eyebrow">THE SPICY ADDA MENU</p>
+            <h2 id="menuTitle">Find your next favourite</h2>
           </div>
-          <p>Authentic Telugu flavours, made fresh every day.</p>
+          <p>Big, homestyle Andhra flavours — made fresh when you order.</p>
         </div>
-        <div class="menu-filters" role="group" aria-label="Filter menu items">
-          <button class="category-button" type="button" data-category="all" aria-pressed="true">All items</button>
-          <button class="category-button" type="button" data-category="veg" aria-pressed="false">Veg</button>
-          <button class="category-button" type="button" data-category="non-veg" aria-pressed="false">Non-Veg</button>
-          <button class="category-button" type="button" data-category="dessert" aria-pressed="false">Desserts</button>
-          <button class="category-button" type="button" data-category="drink" aria-pressed="false">Drinks</button>
+        <div class="menu-toolbar">
+          <div class="menu-filters" role="group" aria-label="Filter menu items">
+            <button class="category-button" type="button" data-category="all" aria-pressed="true">Everything</button>
+            <button class="category-button" type="button" data-category="veg" aria-pressed="false">Vegetarian</button>
+            <button class="category-button" type="button" data-category="non-veg" aria-pressed="false">Non-veg</button>
+            <button class="category-button" type="button" data-category="dessert" aria-pressed="false">Desserts</button>
+            <button class="category-button" type="button" data-category="drink" aria-pressed="false">Drinks</button>
+          </div>
+          <div class="menu-controls">
+            <label class="sort-control" for="menuSort"><span>Sort by</span>
+              <select id="menuSort" aria-label="Sort menu items">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="name">Name</option>
+              </select>
+            </label>
+            <button class="saved-filter" id="savedFilter" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Saved</button>
+          </div>
         </div>
+        <p class="menu-result-count" id="menuResultCount" aria-live="polite"></p>
         <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
       </section>
 
@@ -78,7 +99,14 @@
       </div>
     </dialog>
 
-    <footer>Quality Spice Telugu Kitchen · Bold flavours, happy hearts</footer>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="wordmark footer-wordmark" href="index.html">Spicy Adda<span>.</span></a>
+        <p>Good food, bold roots. Telugu flavours made with care.</p>
+        <div class="footer-links"><a href="#menuTitle">Explore the menu</a><a href="order.html">Your cart</a></div>
+        <small>© Spicy Adda · Order securely through our demo checkout</small>
+      </div>
+    </footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 

@@ -90,34 +90,27 @@ const dishes = [
     const menuGrid = document.getElementById("menuGrid");
     const cartCount = document.getElementById("cartCount");
     const categoryButtons = document.querySelectorAll(".category-button");
+    const menuSort = document.getElementById("menuSort");
+    const menuResultCount = document.getElementById("menuResultCount");
+    const savedFilter = document.getElementById("savedFilter");
+    const toast = document.getElementById("toast");
     let activeCategory = "all";
     let searchTerm = "";
+    let sortBy = "featured";
+    let showSavedOnly = false;
+    let toastTimer;
+    const favorites = new Set();
 
     const appSession = QualitySpiceSession.read();
     if (!appSession || !appSession.name) {
       window.location.replace("login.html");
     } else {
       welcomeText.textContent = "Welcome, " + appSession.name;
+      (appSession.favorites || []).forEach(function (id) { favorites.add(id); });
       appSession.cart.forEach(function (item) {
         cart.set(item.id, item.quantity);
       });
       site.hidden = false;
-
-      const heroVideo = document.querySelector(".hero-video");
-      if (heroVideo) {
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        function syncHeroVideoMotion() {
-          if (reducedMotion.matches) {
-            heroVideo.pause();
-            return;
-          }
-          heroVideo.play().catch(function (error) {
-            console.error("Could not start the hero video.", error);
-          });
-        }
-        syncHeroVideoMotion();
-        reducedMotion.addEventListener("change", syncHeroVideoMotion);
-      }
     }
 
     function formatPrice(amount) {
@@ -206,23 +199,39 @@ const dishes = [
 
     function renderMenu() {
       const query = searchTerm.trim().toLowerCase();
-      const visibleDishes = dishes.filter(function (dish) {
+      let visibleDishes = dishes.filter(function (dish) {
         const matchesCategory = activeCategory === "all" ||
           dish.category.toLowerCase() === activeCategory;
         const searchableText = (dish.name + " " + dish.description + " " + dish.category).toLowerCase();
-        return matchesCategory && searchableText.includes(query);
+        const matchesSaved = !showSavedOnly || favorites.has(dish.id);
+        return matchesCategory && searchableText.includes(query) && matchesSaved;
       });
+      if (sortBy === "price-low") visibleDishes.sort(function (a, b) { return a.price - b.price; });
+      if (sortBy === "price-high") visibleDishes.sort(function (a, b) { return b.price - a.price; });
+      if (sortBy === "name") visibleDishes.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      menuResultCount.textContent = visibleDishes.length +
+        (visibleDishes.length === 1 ? " dish" : " dishes");
       if (visibleDishes.length === 0) {
-        menuGrid.innerHTML = '<p class="menu-empty">No menu items match your search or category.</p>';
+        const message = showSavedOnly && favorites.size === 0
+          ? "Your saved dishes will show up here. Tap the heart on anything you love."
+          : "No dishes match those filters. Try another category or search.";
+        menuGrid.innerHTML = '<div class="menu-empty"><span aria-hidden="true">⌕</span><p>' + message + '</p></div>';
         return;
       }
       menuGrid.innerHTML = visibleDishes.map(function (dish) {
-        return '<article class="dish">' +
+        const saved = favorites.has(dish.id);
+        const quantity = cart.get(dish.id) || 0;
+        const dietaryLabel = dish.category === "veg" ? "Vegetarian" :
+          dish.category === "non-veg" ? "Non-vegetarian" : dish.category;
+        return '<article class="dish" data-dish="' + dish.id + '">' +
+          '<div class="dish-media">' +
           '<button class="dish-image-button" type="button" data-details="' + dish.id + '" aria-label="View details for ' + dish.name + '">' +
-          '<img class="dish-art" src="' + dish.image + '" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add(\'image-unavailable\');this.alt=\'Image unavailable\';this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 640 360%22%3E%3Crect width=%22640%22 height=%22360%22 fill=%22%23eee0cc%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2228%22 fill=%22%23843127%22%3E' + encodeURIComponent(dish.name) + '%3C/text%3E%3C/svg%3E\'"></button>' +
-          '<div class="dish-info"><div class="dish-title-row"><h3><button class="dish-details-button" type="button" data-details="' + dish.id + '" aria-label="View details for ' + dish.name + '">' + dish.name + '</button></h3><span class="price">' + formatPrice(dish.price) + '</span></div>' +
+          '<img class="dish-art" src="' + dish.image + '" alt="' + dish.name + '" loading="lazy" width="640" height="420" onerror="this.onerror=null;this.classList.add(\'image-unavailable\');this.alt=\'Image unavailable\';this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 640 420%22%3E%3Crect width=%22640%22 height=%22420%22 fill=%22%23f3eee8%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2228%22 fill=%22%236a625a%22%3EImage%20unavailable%3C/text%3E%3C/svg%3E\'"></button>' +
+          '<button class="favorite-button' + (saved ? ' is-saved' : '') + '" type="button" data-favorite="' + dish.id + '" aria-label="' + (saved ? 'Remove ' + dish.name + ' from saved dishes' : 'Save ' + dish.name) + '" aria-pressed="' + saved + '"><span aria-hidden="true">' + (saved ? '♥' : '♡') + '</span></button>' +
+          '</div><div class="dish-info"><div class="dish-meta"><span class="dietary-mark ' + (dish.category === "veg" ? "is-veg" : dish.category === "non-veg" ? "is-non-veg" : "is-other") + '" aria-hidden="true"></span>' + dietaryLabel + '</div>' +
+          '<div class="dish-title-row"><h3><button class="dish-details-button" type="button" data-details="' + dish.id + '">' + dish.name + '</button></h3><span class="price">' + formatPrice(dish.price) + '</span></div>' +
           '<p class="dish-description">' + dish.description + '</p>' +
-          '<button class="add-button" type="button" data-add="' + dish.id + '">ADD TO ORDER</button></div></article>';
+          '<button class="add-button" type="button" data-add="' + dish.id + '">' + (quantity ? "ADD ANOTHER · " + quantity + " IN CART" : "ADD TO CART") + '</button></div></article>';
       }).join("");
     }
 
@@ -241,6 +250,28 @@ const dishes = [
       renderMenu();
     });
 
+    menuSort.addEventListener("change", function () {
+      sortBy = menuSort.value;
+      renderMenu();
+    });
+
+    savedFilter.addEventListener("click", function () {
+      showSavedOnly = !showSavedOnly;
+      savedFilter.setAttribute("aria-pressed", String(showSavedOnly));
+      renderMenu();
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.hidden = false;
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () { toast.hidden = true; }, 2800);
+    }
+
+    function saveFavorites() {
+      if (appSession) QualitySpiceSession.setFavorites(Array.from(favorites));
+    }
+
     function renderCart() {
       let totalItems = 0;
       cart.forEach(function (quantity) {
@@ -250,7 +281,7 @@ const dishes = [
       const items = Array.from(cart.entries()).map(function (entry) {
         const dish = dishes.find(function (item) { return item.id === entry[0]; });
         if (!dish) throw new Error("Cannot save an unknown menu item: " + entry[0]);
-        return { id: dish.id, name: dish.name, price: dish.price, quantity: entry[1] };
+        return { id: dish.id, name: dish.name, price: dish.price, quantity: entry[1], image: dish.image };
       });
       if (appSession) QualitySpiceSession.setCart(items);
     }
@@ -258,6 +289,17 @@ const dishes = [
     let dishDialogScrollY = 0;
 
     menuGrid.addEventListener("click", function (event) {
+      const favoriteButton = event.target.closest("[data-favorite]");
+      if (favoriteButton) {
+        const id = favoriteButton.dataset.favorite;
+        if (favorites.has(id)) favorites.delete(id);
+        else favorites.add(id);
+        saveFavorites();
+        renderMenu();
+        showToast(favorites.has(id) ? "Saved to your favourites." : "Removed from your favourites.");
+        return;
+      }
+
       const detailsButton = event.target.closest("[data-details]");
       if (detailsButton) {
         const dish = dishes.find(function (item) { return item.id === detailsButton.dataset.details; });
@@ -293,7 +335,9 @@ const dishes = [
       const id = button.dataset.add;
       cart.set(id, (cart.get(id) || 0) + 1);
       renderCart();
-      window.location.href = "order.html";
+      renderMenu();
+      const dish = dishes.find(function (item) { return item.id === id; });
+      showToast(dish.name + " added to your cart.");
     });
 
     const dishDetailsDialog = document.getElementById("dishDialog");

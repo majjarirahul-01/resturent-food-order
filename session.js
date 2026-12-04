@@ -6,7 +6,8 @@
     cart.forEach(function (item) {
       if (!item || typeof item.id !== "string" || typeof item.name !== "string" ||
           !Number.isFinite(item.price) || item.price < 0 ||
-          !Number.isInteger(item.quantity) || item.quantity < 1) {
+          !Number.isInteger(item.quantity) || item.quantity < 1 ||
+          (item.image !== undefined && typeof item.image !== "string")) {
         throw new Error("The saved order contains an invalid item.");
       }
     });
@@ -41,11 +42,18 @@
     return details;
   }
 
+  function validateFavorites(favorites) {
+    if (!Array.isArray(favorites) || favorites.some(function (id) { return typeof id !== "string"; })) {
+      throw new Error("The saved favourites are not valid.");
+    }
+    return favorites;
+  }
+
   function read() {
     if (!window.name.startsWith(sessionPrefix)) return null;
     const stored = window.name.slice(sessionPrefix.length);
     if (!stored.startsWith("{")) {
-      return { name: stored, cart: [], order: null, customerDetails: null };
+      return { name: stored, cart: [], order: null, customerDetails: null, favorites: [] };
     }
 
     const session = JSON.parse(stored);
@@ -56,7 +64,8 @@
       name: session.name,
       cart: validateCart(session.cart || []),
       order: validateOrder(session.order || null),
-      customerDetails: validateCustomerDetails(session.customerDetails || null)
+      customerDetails: validateCustomerDetails(session.customerDetails || null),
+      favorites: validateFavorites(session.favorites || [])
     };
   }
 
@@ -65,7 +74,8 @@
       name: session.name,
       cart: validateCart(session.cart),
       order: validateOrder(session.order || null),
-      customerDetails: validateCustomerDetails(session.customerDetails || null)
+      customerDetails: validateCustomerDetails(session.customerDetails || null),
+      favorites: validateFavorites(session.favorites || [])
     };
     window.name = sessionPrefix + JSON.stringify(savedSession);
   }
@@ -73,7 +83,7 @@
   global.QualitySpiceSession = {
     read: read,
     signIn: function (name) {
-      write({ name: name, cart: [], order: null, customerDetails: null });
+      write({ name: name, cart: [], order: null, customerDetails: null, favorites: [] });
     },
     setCart: function (cart) {
       const session = read();
@@ -85,6 +95,12 @@
       const session = read();
       if (!session) throw new Error("Sign in before saving customer details.");
       session.customerDetails = validateCustomerDetails(customerDetails);
+      write(session);
+    },
+    setFavorites: function (favorites) {
+      const session = read();
+      if (!session) throw new Error("Sign in before saving favourites.");
+      session.favorites = validateFavorites(favorites);
       write(session);
     },
     placeOrder: function (paymentMethod) {
@@ -113,7 +129,13 @@
         items: session.cart,
         customerDetails: session.customerDetails
       };
-      write({ name: session.name, cart: [], order: order, customerDetails: session.customerDetails });
+      write({
+        name: session.name,
+        cart: [],
+        order: order,
+        customerDetails: session.customerDetails,
+        favorites: session.favorites
+      });
       return order;
     },
     signOut: function () {

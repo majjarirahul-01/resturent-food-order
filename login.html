@@ -3,26 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff3e5">
+  <meta name="theme-color" content="#fffaf5">
   <title>Spicy Adda | Sign In</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <section class="login-screen" aria-labelledby="loginTitle">
-    <form class="login-card" id="loginForm">
-      <div class="brand-mark" aria-hidden="true">❋</div>
-      <p class="eyebrow">A taste of Andhra</p>
-      <h1 id="loginTitle">Spicy Adda</h1>
-      <p class="intro">Enter your mobile number to explore bold Andhra flavours and start your order.</p>
-      <div class="field">
-        <label for="mobileNumber">Mobile number</label>
-        <input id="mobileNumber" name="mobileNumber" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" aria-describedby="mobileHelp" required>
-      </div>
-      <p class="login-note" id="mobileHelp">Demo sign-in only. No SMS verification is performed.</p>
-      <button class="primary-button" type="submit">CONTINUE WITH MOBILE</button>
-      <p class="login-error" id="loginError" role="alert"></p>
-    </form>
-  </section>
+  <main class="login-screen" aria-labelledby="loginTitle">
+    <div class="login-layout">
+      <section class="login-story" aria-label="Welcome to Spicy Adda">
+        <a class="wordmark login-wordmark" href="index.html">Spicy Adda<span>.</span></a>
+        <div class="login-story-copy">
+          <p class="eyebrow">A TASTE OF ANDHRA</p>
+          <h1>Come hungry.<br>Leave happy.</h1>
+          <p>Comforting Telugu favourites, big on flavour and made with care.</p>
+          <div class="login-story-note"><span aria-hidden="true">✦</span> Your next favourite is just around the corner.</div>
+        </div>
+      </section>
+      <form class="login-card" id="loginForm">
+        <div class="brand-mark" aria-hidden="true">✳</div>
+        <p class="eyebrow">WELCOME TO OUR KITCHEN</p>
+        <h2 id="loginTitle">Let’s get started</h2>
+        <p class="intro">Sign in with your mobile number to browse the menu and place an order.</p>
+        <div class="field">
+          <label for="mobileNumber">Mobile number</label>
+          <div class="phone-input"><span aria-hidden="true">+91</span><input id="mobileNumber" name="mobileNumber" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" aria-describedby="mobileHelp" required></div>
+        </div>
+        <p class="login-note" id="mobileHelp">Demo sign-in only. No SMS verification is performed.</p>
+        <button class="button button-primary primary-button" type="submit">CONTINUE <span aria-hidden="true">→</span></button>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <a class="login-back-link" href="index.html">Back to Spicy Adda</a>
+      </form>
+    </div>
+  </main>
   <script src="session.js"></script>
   <script src="login.js"></script>
 </body>
