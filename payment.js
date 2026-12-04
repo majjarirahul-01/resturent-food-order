@@ -9,6 +9,9 @@ if (!appSession || !appSession.name) {
   const toast = document.getElementById("toast");
   const upiDetails = document.getElementById("upiDetails");
   const cardDetails = document.getElementById("cardDetails");
+  const fullName = document.getElementById("fullName");
+  const deliveryPhone = document.getElementById("deliveryPhone");
+  const deliveryAddress = document.getElementById("deliveryAddress");
   let toastTimer;
 
   welcomeText.textContent = "Welcome, " + appSession.name;
@@ -16,6 +19,13 @@ if (!appSession || !appSession.name) {
     return sum + item.price * item.quantity;
   }, 0);
   paymentTotal.textContent = "₹" + total.toLocaleString("en-IN");
+  if (appSession.customerDetails) {
+    fullName.value = appSession.customerDetails.fullName;
+    deliveryPhone.value = appSession.customerDetails.phone;
+    deliveryAddress.value = appSession.customerDetails.address;
+  } else {
+    deliveryPhone.value = appSession.name.replace(/\D/g, "").slice(-10);
+  }
 
   function showToast(message) {
     toast.textContent = message;
@@ -35,6 +45,33 @@ if (!appSession || !appSession.name) {
   });
 
   document.getElementById("confirmPayment").addEventListener("click", function () {
+    const customerName = fullName.value.trim();
+    const phone = deliveryPhone.value.replace(/\D/g, "").slice(0, 10);
+    const address = deliveryAddress.value.trim();
+    if (!customerName) {
+      showToast("Enter your full name.");
+      fullName.focus();
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      showToast("Enter a valid 10-digit Indian mobile number.");
+      deliveryPhone.value = phone;
+      deliveryPhone.focus();
+      return;
+    }
+    if (address.length < 10) {
+      showToast("Enter your complete delivery address.");
+      deliveryAddress.focus();
+      return;
+    }
+
+    deliveryPhone.value = phone;
+    QualitySpiceSession.setCustomerDetails({
+      fullName: customerName,
+      phone: phone,
+      address: address
+    });
+
     const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked');
     if (!selectedMethod) {
       showToast("Choose a payment method to continue.");
@@ -96,6 +133,10 @@ if (!appSession || !appSession.name) {
 
   document.getElementById("cvv").addEventListener("input", function (event) {
     event.target.value = event.target.value.replace(/\D/g, "").slice(0, 4);
+  });
+
+  deliveryPhone.addEventListener("input", function () {
+    deliveryPhone.value = deliveryPhone.value.replace(/\D/g, "").slice(0, 10);
   });
 
   updatePaymentDetails();

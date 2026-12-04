@@ -28,6 +28,23 @@
     <section class="cart-panel order-summary-panel" aria-labelledby="paymentTitle">
       <h2 id="paymentTitle">Choose a payment method</h2>
       <p class="payment-note"> checkout only — do not enter real banking or card information. No payment will be processed.</p>
+      <fieldset class="delivery-section">
+        <legend>Delivery details</legend>
+        <div class="delivery-detail-grid">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="deliveryPhone">Mobile number</label>
+            <input id="deliveryPhone" name="deliveryPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required>
+          </div>
+          <div class="field delivery-address-field">
+            <label for="deliveryAddress">Address</label>
+            <textarea id="deliveryAddress" name="deliveryAddress" autocomplete="street-address" rows="3" placeholder="House / flat, street, area, city and PIN code" required></textarea>
+          </div>
+        </div>
+      </fieldset>
       <fieldset class="payment-section">
         <legend class="visually-hidden">Payment method</legend>
         <div class="payment-options">

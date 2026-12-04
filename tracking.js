@@ -33,6 +33,20 @@ if (!appSession || !appSession.name) {
   document.getElementById("paymentMethod").textContent = methodNames[order.paymentMethod];
   document.getElementById("trackingTotal").textContent =
     "₹" + order.total.toLocaleString("en-IN");
+  if (order.customerDetails) {
+    const deliveryDetails = document.getElementById("deliveryDetails");
+    ["fullName", "phone", "address"].forEach(function (key) {
+      const row = document.createElement("p");
+      const label = document.createElement("span");
+      const value = document.createElement("strong");
+      label.textContent = key === "fullName" ? "Customer" : key === "phone" ? "Mobile" : "Address";
+      value.textContent = order.customerDetails[key];
+      row.append(label, value);
+      deliveryDetails.appendChild(row);
+    });
+  } else {
+    document.getElementById("deliveryDetails").hidden = true;
+  }
 
   function renderTracking() {
     const now = Date.now();

@@ -140,6 +140,18 @@
     }
 
     .field input:focus { border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(232, 117, 22, .18); }
+    .field textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+      background: #fff;
+      font: 14px/1.5 Arial, sans-serif;
+    }
+    .field textarea:focus { border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(232, 117, 22, .18); }
 
     .primary-button {
       width: 100%;
@@ -455,6 +467,14 @@
     .order-page-heading p:last-child { margin: 0; color: var(--muted); font: 14px/1.6 Arial, sans-serif; }
     .order-summary-panel { padding: clamp(22px, 5vw, 34px); }
     .order-summary-panel h2 { margin: 0 0 20px; font-size: 22px; font-weight: 500; }
+    .delivery-section { min-width: 0; margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: 12px; }
+    .delivery-section legend { padding: 0 7px; color: var(--ink); font-size: 17px; }
+    .delivery-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 14px;
+    }
+    .delivery-address-field { grid-column: 1 / -1; }
     .payment-section { min-width: 0; margin: 26px 0 0; padding: 18px; border: 1px solid var(--line); border-radius: 12px; }
     .payment-section legend { padding: 0 7px; color: var(--ink); font-size: 17px; }
     .payment-note { margin: 0 0 14px; color: var(--muted); font: 12px/1.5 Arial, sans-serif; }
@@ -546,6 +566,7 @@
       .menu-search { order: 3; flex: 1 0 100%; max-width: none; }
       .payment-options { grid-template-columns: 1fr; }
       .payment-detail-grid { grid-template-columns: 1fr; }
+      .delivery-detail-grid { grid-template-columns: 1fr; }
       .wordmark { font-size: 21px; }
       .cart-link, .signout { font-size: 12px; }
       .welcome { display: none; }

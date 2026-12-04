@@ -23,6 +23,12 @@ if (!appSession || !appSession.name) {
   document.getElementById("paymentMethod").textContent = paymentMethods[order.paymentMethod];
   document.getElementById("paymentTotal").textContent =
     "₹" + order.total.toLocaleString("en-IN");
+  if (order.customerDetails) {
+    document.getElementById("deliveryAddress").textContent =
+      order.customerDetails.fullName + " · " + order.customerDetails.address;
+  } else {
+    document.getElementById("deliveryAddress").closest("p").hidden = true;
+  }
 
   document.getElementById("signOut").addEventListener("click", function () {
     QualitySpiceSession.signOut();

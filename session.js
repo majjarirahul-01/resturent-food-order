@@ -21,14 +21,32 @@
         typeof order.status !== "string") {
       throw new Error("The saved order tracking details are not valid.");
     }
+    if (order.customerDetails && (
+      typeof order.customerDetails.fullName !== "string" ||
+      typeof order.customerDetails.phone !== "string" ||
+      typeof order.customerDetails.address !== "string"
+    )) {
+      throw new Error("The saved customer details are not valid.");
+    }
     validateCart(order.items);
     return order;
+  }
+
+  function validateCustomerDetails(details) {
+    if (details === null) return null;
+    if (!details || typeof details.fullName !== "string" ||
+        typeof details.phone !== "string" || typeof details.address !== "string") {
+      throw new Error("The customer details are not valid.");
+    }
+    return details;
   }
 
   function read() {
     if (!window.name.startsWith(sessionPrefix)) return null;
     const stored = window.name.slice(sessionPrefix.length);
-    if (!stored.startsWith("{")) return { name: stored, cart: [], order: null };
+    if (!stored.startsWith("{")) {
+      return { name: stored, cart: [], order: null, customerDetails: null };
+    }
 
     const session = JSON.parse(stored);
     if (!session || typeof session.name !== "string" || !session.name.trim()) {
@@ -37,7 +55,8 @@
     return {
       name: session.name,
       cart: validateCart(session.cart || []),
-      order: validateOrder(session.order || null)
+      order: validateOrder(session.order || null),
+      customerDetails: validateCustomerDetails(session.customerDetails || null)
     };
   }
 
@@ -45,7 +64,8 @@
     const savedSession = {
       name: session.name,
       cart: validateCart(session.cart),
-      order: validateOrder(session.order || null)
+      order: validateOrder(session.order || null),
+      customerDetails: validateCustomerDetails(session.customerDetails || null)
     };
     window.name = sessionPrefix + JSON.stringify(savedSession);
   }
@@ -53,12 +73,18 @@
   global.QualitySpiceSession = {
     read: read,
     signIn: function (name) {
-      write({ name: name, cart: [], order: null });
+      write({ name: name, cart: [], order: null, customerDetails: null });
     },
     setCart: function (cart) {
       const session = read();
       if (!session) throw new Error("Sign in before saving an order.");
       session.cart = validateCart(cart);
+      write(session);
+    },
+    setCustomerDetails: function (customerDetails) {
+      const session = read();
+      if (!session) throw new Error("Sign in before saving customer details.");
+      session.customerDetails = validateCustomerDetails(customerDetails);
       write(session);
     },
     placeOrder: function (paymentMethod) {
@@ -68,6 +94,12 @@
         throw new Error("Choose a valid payment method.");
       }
       if (session.cart.length === 0) throw new Error("Add an item before placing an order.");
+      if (!session.customerDetails ||
+          !session.customerDetails.fullName.trim() ||
+          !session.customerDetails.phone.trim() ||
+          !session.customerDetails.address.trim()) {
+        throw new Error("Enter the delivery details before placing an order.");
+      }
 
       const total = session.cart.reduce(function (sum, item) {
         return sum + item.price * item.quantity;
@@ -78,9 +110,10 @@
         total: total,
         placedAt: new Date().toISOString(),
         status: "Order received",
-        items: session.cart
+        items: session.cart,
+        customerDetails: session.customerDetails
       };
-      write({ name: session.name, cart: [], order: order });
+      write({ name: session.name, cart: [], order: order, customerDetails: session.customerDetails });
       return order;
     },
     signOut: function () {
